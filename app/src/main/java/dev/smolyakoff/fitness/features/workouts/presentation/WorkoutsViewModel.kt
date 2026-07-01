@@ -33,8 +33,4 @@ class WorkoutsViewModel @Inject constructor(
         }
     }
 
-    init {
-        loadWorkouts()
-    }
-
 }
