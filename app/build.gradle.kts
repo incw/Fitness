@@ -7,9 +7,7 @@ plugins {
 android {
     namespace = "dev.smolyakoff.fitness"
     compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
+        version = release(37)
     }
 
     defaultConfig {
@@ -42,9 +40,11 @@ android {
 
 dependencies {
 
+    implementation(libs.lifecycle.ktx)
     implementation(libs.recyclerView)
 
     implementation(libs.retrofit)
+    implementation(libs.retrofit.gson)
     implementation(libs.okhttp)
 
     implementation(libs.hilt.android)
