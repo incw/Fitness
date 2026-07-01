@@ -12,10 +12,14 @@ retrofit = "3.0.0"
 okhttp = "5.4.0"
 exoplayer = "1.10.1"
 recyclerView = "1.4.0"
-hilt-android = "2.60"
+hilt = "2.60"
 ksp = "2.3.9"
 
 [libraries]
+
+hilt-android = { module = "com.google.dagger:hilt-android", version.ref = "hilt" }
+hilt-compiler = { module = "com.google.dagger:hilt-android-compiler", version.ref = "hilt" }
+
 recyclerView = { module = "androidx.recyclerview:recyclerview", version.ref = "recyclerView" }
 
 exoplayer-ui = { module = "androidx.media3:media3-ui", version.ref = "exoplayer" }
@@ -35,6 +39,5 @@ androidx-constraintlayout = { group = "androidx.constraintlayout", name = "const
 
 [plugins]
 android-application = { id = "com.android.application", version.ref = "agp" }
-hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt-android" }
+hilt-android = { id = "com.google.dagger.hilt.android", version.ref = "hilt" }
 ksp = { id = "com.google.devtools.ksp", version.ref = "ksp" }
-

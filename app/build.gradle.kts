@@ -1,5 +1,7 @@
 plugins {
     alias(libs.plugins.android.application)
+    alias(libs.plugins.hilt.android)
+    alias(libs.plugins.ksp)
 }
 
 android {
@@ -40,13 +42,16 @@ android {
 
 dependencies {
 
-    implementation(libs.versions.recyclerView)
+    implementation(libs.recyclerView)
 
-    implementation(libs.versions.retrofit)
-    implementation(libs.versions.okhttp)
+    implementation(libs.retrofit)
+    implementation(libs.okhttp)
 
-//    implementation(libs.versions.exoplayer.ui)
-    implementation(libs.versions.exoplayer)
+    implementation(libs.hilt.android)
+    ksp(libs.hilt.compiler)
+
+    implementation(libs.exoplayer.ui)
+    implementation(libs.exoplayer)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
