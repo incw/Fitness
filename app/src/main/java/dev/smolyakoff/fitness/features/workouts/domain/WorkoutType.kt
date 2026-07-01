@@ -1,4 +1,4 @@
-package dev.smolyakoff.fitness.features.workouts.domian
+package dev.smolyakoff.fitness.features.workouts.domain
 
 enum class WorkoutType {
     Unknown,

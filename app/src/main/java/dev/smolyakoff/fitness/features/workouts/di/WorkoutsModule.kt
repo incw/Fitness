@@ -7,7 +7,7 @@ import dagger.hilt.InstallIn
 import dagger.hilt.components.SingletonComponent
 import dev.smolyakoff.fitness.features.workouts.api.WorkoutsApi
 import dev.smolyakoff.fitness.features.workouts.data.WorkoutsRepositoryImpl
-import dev.smolyakoff.fitness.features.workouts.domian.WorkoutsRepository
+import dev.smolyakoff.fitness.features.workouts.domain.WorkoutsRepository
 import retrofit2.Retrofit
 import javax.inject.Singleton
 

@@ -1,7 +1,7 @@
 package dev.smolyakoff.fitness.features.workouts.data
 
-import dev.smolyakoff.fitness.features.workouts.domian.Workout
-import dev.smolyakoff.fitness.features.workouts.domian.WorkoutType
+import dev.smolyakoff.fitness.features.workouts.domain.Workout
+import dev.smolyakoff.fitness.features.workouts.domain.WorkoutType
 
 fun WorkoutDto.toWorkout() =
     Workout(

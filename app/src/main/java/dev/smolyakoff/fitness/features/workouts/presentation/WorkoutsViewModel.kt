@@ -4,10 +4,9 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import dagger.hilt.android.lifecycle.HiltViewModel
-import dev.smolyakoff.fitness.features.workouts.domian.Workout
-import dev.smolyakoff.fitness.features.workouts.domian.WorkoutsRepository
+import dev.smolyakoff.fitness.features.workouts.domain.Workout
+import dev.smolyakoff.fitness.features.workouts.domain.WorkoutsRepository
 import kotlinx.coroutines.flow.MutableStateFlow
-import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
