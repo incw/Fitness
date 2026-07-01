@@ -1,4 +1,7 @@
 package dev.smolyakoff.fitness.app
 
-class FitnessApplication {
-}
+import android.app.Application
+import dagger.hilt.android.HiltAndroidApp
+
+@HiltAndroidApp
+class FitnessApplication: Application()
