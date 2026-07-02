@@ -11,7 +11,7 @@ import dev.smolyakoff.fitness.databinding.ItemWorkoutBinding
 import dev.smolyakoff.fitness.features.workouts.domain.Workout
 
 class WorkoutsAdapter(
-    private val onClick: (workoutId: Int) -> Unit
+    private val onClick: (workout: Workout) -> Unit
 ) : ListAdapter<Workout, WorkoutsAdapter.ViewHolder>(DiffCallback) {
 
     override fun onCreateViewHolder(
@@ -35,7 +35,7 @@ class WorkoutsAdapter(
 
     class ViewHolder(
         private val binding: ItemWorkoutBinding,
-        private val onClick: (workoutId: Int) -> Unit
+        private val onClick: (workout: Workout) -> Unit
     ) : RecyclerView.ViewHolder(binding.root) {
         fun bind(workout: Workout) = with(binding) {
             titleText.text = workout.title
@@ -53,7 +53,7 @@ class WorkoutsAdapter(
                 typeText.setText(it.toResId())
             }
             root.setOnClickListener {
-                onClick(workout.id)
+                onClick(workout)
             }
         }
     }

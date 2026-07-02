@@ -15,4 +15,8 @@
 
     <string name="retry">Повторить</string>
     <string name="workout_duration">%1$d мин.</string>
+
+    <string name="video_title">Видео</string>
+    <string name="video_error">Не удалось загрузить видео</string>
+    <string name="video_empty">Видео недоступно</string>
 </resources>

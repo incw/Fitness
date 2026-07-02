@@ -1,9 +1,14 @@
 package dev.smolyakoff.fitness.features.workouts.presentation
 
 import android.os.Bundle
+import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.view.inputmethod.EditorInfo
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
 import androidx.core.view.isVisible
 import androidx.core.widget.doAfterTextChanged
@@ -25,18 +30,21 @@ import kotlinx.coroutines.launch
 @AndroidEntryPoint
 class WorkoutsFragment : Fragment() {
 
+
     private val viewModel: WorkoutsViewModel by viewModels()
 
     private var _binding: FragmentWorkoutsBinding? = null
     private val binding get() = _binding!!
 
     private val workoutsAdapter by lazy {
-        WorkoutsAdapter { workoutId ->
+        WorkoutsAdapter { workout ->
             parentFragmentManager.commit {
                 setReorderingAllowed(true)
                 replace(
                     R.id.fragmentContainer,
-                    VideoFragment.newInstance(workoutId)
+                    VideoFragment.newInstance(
+                        workout
+                    )
                 )
                 addToBackStack(null)
             }
@@ -60,6 +68,9 @@ class WorkoutsFragment : Fragment() {
 
     private fun setupViews() {
         binding.toolbar.title = getString(R.string.workouts_title)
+        binding.errorState.errorText.setText(
+            R.string.workouts_error
+        )
         binding.errorState.retryButton.setOnClickListener {
             viewModel.onRetry()
         }
@@ -79,6 +90,12 @@ class WorkoutsFragment : Fragment() {
 
         searchInput.doAfterTextChanged {
             viewModel.onSearchQueryChanged(it?.toString().orEmpty())
+        }
+        searchInput.setOnEditorActionListener { _, _, _ ->
+            WindowCompat.getInsetsController(requireActivity().window, searchInput)
+                .hide(WindowInsetsCompat.Type.ime())
+            searchInput.clearFocus()
+            true
         }
     }
 

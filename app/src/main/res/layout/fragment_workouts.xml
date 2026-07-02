@@ -36,20 +36,20 @@
 
         <include
             android:id="@+id/loadingState"
-            layout="@layout/view_workouts_loading"
+            layout="@layout/view_loading"
             android:layout_width="match_parent"
             android:layout_height="match_parent" />
 
         <include
             android:id="@+id/emptyState"
-            layout="@layout/view_workouts_empty"
+            layout="@layout/view_empty"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />
 
         <include
             android:id="@+id/errorState"
-            layout="@layout/view_workouts_error"
+            layout="@layout/view_error"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:visibility="gone" />

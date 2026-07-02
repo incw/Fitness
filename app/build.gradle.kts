@@ -56,6 +56,8 @@ dependencies {
 
     implementation(libs.exoplayer.ui)
     implementation(libs.exoplayer)
+    implementation(libs.exoplayer.datasource)
+    implementation(libs.exoplayer.database)
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.appcompat)
