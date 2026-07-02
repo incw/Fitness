@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<com.google.android.material.textfield.TextInputLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginHorizontal="@dimen/medium"
+    android:layout_marginVertical="@dimen/very_small"
+    app:boxCornerRadiusBottomEnd="@dimen/medium"
+    app:boxCornerRadiusBottomStart="@dimen/medium"
+    app:boxCornerRadiusTopEnd="@dimen/medium"
+    app:boxCornerRadiusTopStart="@dimen/medium"
+    app:boxStrokeColor="?attr/colorOutlineVariant"
+    app:boxStrokeWidth="1dp"
+    app:boxStrokeWidthFocused="2dp"
+    app:startIconDrawable="@drawable/baseline_search_24"
+    app:startIconTint="?attr/colorOnSurfaceVariant"
+    app:endIconMode="clear_text"
+    app:hintEnabled="true">
+
+    <com.google.android.material.textfield.TextInputEditText
+        android:id="@+id/workoutsSearch"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="@string/workouts_search_hint"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:maxLines="1" />
+
+</com.google.android.material.textfield.TextInputLayout>

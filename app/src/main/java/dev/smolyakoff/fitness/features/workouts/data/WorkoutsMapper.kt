@@ -9,13 +9,13 @@ fun WorkoutDto.toWorkout() =
         title = this.title,
         description = this.description,
         type = this.type.toWorkoutType(),
-        durationDesc = this.duration,
+        durationMinutes = this.duration.toIntOrNull(),
     )
 
-private fun Int.toWorkoutType() =
+private fun Int.toWorkoutType(): WorkoutType? =
     when (this) {
         1 -> WorkoutType.Workout
         2 -> WorkoutType.LiveBroadcast
         3 -> WorkoutType.Complex
-        else -> WorkoutType.Unknown
+        else -> null
     }

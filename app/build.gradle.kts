@@ -42,6 +42,7 @@ android {
 }
 
 dependencies {
+    implementation(libs.androidx.fragment.ktx)
 
     implementation(libs.lifecycle.ktx)
     implementation(libs.recyclerView)

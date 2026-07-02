@@ -1,3 +1,18 @@
 <resources>
     <string name="app_name">Fitness</string>
+
+    <string name="workouts_title">Тренировки</string>
+    <string name="workouts_search_hint">Поиск тренировок</string>
+
+    <string name="workout_type_workout">Тренировка</string>
+    <string name="workout_type_live">Эфир</string>
+    <string name="workout_type_complex">Комплекс</string>
+
+    <string name="workouts_empty">Тренировок пока нет</string>
+    <string name="workouts_search_empty">Ничего не найдено</string>
+
+    <string name="workouts_error">Не удалось загрузить тренировки</string>
+
+    <string name="retry">Повторить</string>
+    <string name="workout_duration">%1$d мин.</string>
 </resources>
