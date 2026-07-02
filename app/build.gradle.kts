@@ -19,7 +19,7 @@ android {
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
 
-        buildConfigField("String", "BASE_URL", "\"http://ref.test.kolsa.ru/\"")
+        buildConfigField("String", "BASE_URL", "\"https://ref.test.kolsa.ru/\"")
     }
 
     buildTypes {

@@ -13,18 +13,16 @@ import javax.inject.Singleton
 
 @InstallIn(SingletonComponent::class)
 @Module
-class WorkoutsModule {
+abstract class WorkoutsModule {
 
-    @Provides
-    @Singleton
-    fun provideWorkoutsApi(retrofit: Retrofit): WorkoutsApi {
-        return retrofit.create(WorkoutsApi::class.java)
-    }
-}
-
-@InstallIn(SingletonComponent::class)
-@Module
-abstract class WorkoutsBinds {
     @Binds
     abstract fun provideWorkoutsRepository(impl: WorkoutsRepositoryImpl): WorkoutsRepository
+
+    companion object {
+        @Provides
+        @Singleton
+        fun provideWorkoutsApi(retrofit: Retrofit): WorkoutsApi {
+            return retrofit.create(WorkoutsApi::class.java)
+        }
+    }
 }
