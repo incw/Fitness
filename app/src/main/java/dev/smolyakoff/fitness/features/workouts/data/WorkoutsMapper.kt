@@ -14,8 +14,8 @@ fun WorkoutDto.toWorkout() =
 
 private fun Int.toWorkoutType(): WorkoutType? =
     when (this) {
-        1 -> WorkoutType.Workout
-        2 -> WorkoutType.LiveBroadcast
-        3 -> WorkoutType.Complex
+        1 -> WorkoutType.WORKOUT
+        2 -> WorkoutType.LIVE_BROADCAST
+        3 -> WorkoutType.COMPLEX
         else -> null
     }

@@ -22,7 +22,7 @@ import javax.inject.Inject
 sealed class WorkoutsUiState {
     data object Loading : WorkoutsUiState()
     data object Empty : WorkoutsUiState()
-    data object EmptySearch : WorkoutsUiState()
+    data object EmptyFiltered : WorkoutsUiState()
     data class Success(val items: List<Workout>) : WorkoutsUiState()
     data object Error : WorkoutsUiState()
 }
@@ -67,14 +67,13 @@ class WorkoutsViewModel @Inject constructor(
         .mapLatest { request ->
             repository.getWorkouts(request).fold(
                 onSuccess = { workouts ->
-
                     val newState = if (workouts.isEmpty()) {
                         val hasActiveFilters =
                             request.query.isNotBlank() ||
-                                    request.type != null
+                                request.type != null
 
                         if (hasActiveFilters) {
-                            WorkoutsUiState.EmptySearch
+                            WorkoutsUiState.EmptyFiltered
                         } else {
                             WorkoutsUiState.Empty
                         }

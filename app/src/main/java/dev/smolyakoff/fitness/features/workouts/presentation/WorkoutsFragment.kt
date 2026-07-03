@@ -1,12 +1,9 @@
 package dev.smolyakoff.fitness.features.workouts.presentation
 
 import android.os.Bundle
-import android.view.KeyEvent
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.view.inputmethod.EditorInfo
-import androidx.core.view.ViewCompat
 import androidx.core.view.WindowCompat
 import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.children
@@ -29,7 +26,6 @@ import kotlinx.coroutines.launch
 
 @AndroidEntryPoint
 class WorkoutsFragment : Fragment() {
-
 
     private val viewModel: WorkoutsViewModel by viewModels()
 
@@ -67,7 +63,6 @@ class WorkoutsFragment : Fragment() {
     }
 
     private fun setupViews() {
-        binding.toolbar.title = getString(R.string.workouts_title)
         binding.errorState.errorText.setText(
             R.string.workouts_error
         )
@@ -103,7 +98,6 @@ class WorkoutsFragment : Fragment() {
         val chipGroup = binding.filterSection.workoutTypeGroup
 
         WorkoutType.entries.forEach { type ->
-
             val chip = layoutInflater.inflate(
                 R.layout.item_workout_filter_chip,
                 chipGroup,
@@ -148,7 +142,7 @@ class WorkoutsFragment : Fragment() {
 
         val filtersEnabled =
             state !is WorkoutsUiState.Loading &&
-                    state !is WorkoutsUiState.Error
+                state !is WorkoutsUiState.Error
 
         binding.searchSection.workoutsSearch.isEnabled =
             filtersEnabled
@@ -166,7 +160,7 @@ class WorkoutsFragment : Fragment() {
 
         binding.emptyState.root.isVisible =
             state is WorkoutsUiState.Empty ||
-                    state is WorkoutsUiState.EmptySearch
+                state is WorkoutsUiState.EmptyFiltered
 
         binding.errorState.root.isVisible =
             state is WorkoutsUiState.Error
@@ -184,7 +178,7 @@ class WorkoutsFragment : Fragment() {
                 )
             }
 
-            WorkoutsUiState.EmptySearch -> {
+            WorkoutsUiState.EmptyFiltered -> {
                 workoutsAdapter.submitList(emptyList())
 
                 binding.emptyState.emptyText.setText(
@@ -199,7 +193,6 @@ class WorkoutsFragment : Fragment() {
             WorkoutsUiState.Loading -> Unit
         }
     }
-
 
     override fun onDestroyView() {
         binding.workoutsRecycler.adapter = null

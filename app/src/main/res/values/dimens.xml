@@ -2,5 +2,10 @@
 <resources>
     <dimen name="very_small">4dp</dimen>
     <dimen name="small">8dp</dimen>
+    <dimen name="medium_small">12dp</dimen>
     <dimen name="medium">16dp</dimen>
+    <dimen name="large">24dp</dimen>
+    <dimen name="filter_chip_min_height">28dp</dimen>
+    <dimen name="stroke_width">1dp</dimen>
+    <dimen name="stroke_width_focused">2dp</dimen>
 </resources>

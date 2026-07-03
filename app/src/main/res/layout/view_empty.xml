@@ -11,7 +11,7 @@
         android:layout_height="wrap_content"
         android:layout_gravity="center"
         android:gravity="center"
-        android:padding="24dp"
+        android:padding="@dimen/large"
         android:textAppearance="?attr/textAppearanceBodyLarge"
         tools:text="Данные отсутствуют" />
 

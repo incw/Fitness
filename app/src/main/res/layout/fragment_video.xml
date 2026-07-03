@@ -10,9 +10,10 @@
         android:id="@+id/toolbar"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:title="@string/video_title"
         app:navigationIcon="@drawable/ic_arrow_back"
-        app:navigationIconTint="?attr/colorOnSurface" />
+        app:navigationContentDescription="@string/navigate_back"
+        app:navigationIconTint="?attr/colorOnSurface"
+        app:title="@string/video_title" />
 
     <FrameLayout
         android:layout_width="match_parent"

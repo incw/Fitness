@@ -19,4 +19,6 @@
     <string name="video_title">Видео</string>
     <string name="video_error">Не удалось загрузить видео</string>
     <string name="video_empty">Видео недоступно</string>
+    <string name="video_playback_error">Не удалось воспроизвести видео</string>
+    <string name="navigate_back">Назад</string>
 </resources>
